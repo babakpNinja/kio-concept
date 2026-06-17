@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{ --flame:#ff0032; --cream:#f7ede6; --eclipse:#3c2646; --ink:#0b0b0b; --white:#fff; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Poppins',Arial,sans-serif;background:#d9d9dd;display:flex;justify-content:center;padding:40px;}
+  .ig{width:1400px;background:var(--cream);color:var(--ink);overflow:hidden;}
+  .km{display:inline-block;vertical-align:middle;}
+  .lockup{display:flex;align-items:center;gap:.5em;font-weight:600;letter-spacing:-.01em;}
+  .pad{padding:64px 80px;}
+  .ey{font-weight:500;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--flame);}
+
+  /* header */
+  .hdr{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;}
+  .hdr h1{font-weight:300;font-size:78px;line-height:1.0;letter-spacing:-.02em;margin:16px 0 18px;}
+  .hdr h1 b{font-weight:600;}
+  .hdr p{font-weight:300;font-size:24px;line-height:1.45;color:#3a2e2a;max-width:95%;}
+  .hdr .img{border-radius:14px;overflow:hidden;}
+  .hdr .img img{width:100%;display:block;}
+  .lockup.top{font-size:26px;}
+
+  /* problem band */
+  .prob{background:var(--eclipse);color:#fff;display:grid;grid-template-columns:1fr .9fr;gap:30px;align-items:center;}
+  .prob h2{font-weight:300;font-size:54px;line-height:1.05;letter-spacing:-.02em;}
+  .prob h2 b{font-weight:600;color:var(--flame);}
+  .prob p{font-weight:300;font-size:22px;color:#d8cdd6;margin-top:18px;max-width:90%;}
+  .prob .img{border-radius:14px;overflow:hidden;}
+  .prob .img img{width:100%;display:block;}
+
+  /* modules */
+  .mods .ttl{font-weight:300;font-size:46px;letter-spacing:-.02em;}
+  .mods .ttl b{font-weight:600;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#e3d7cd;border:2px solid #e3d7cd;margin-top:34px;}
+  .mod{background:var(--cream);padding:38px 40px;}
+  .mod .mh{display:flex;align-items:center;gap:14px;}
+  .mod .mh .km{color:var(--flame);}
+  .mod .mh .name{font-weight:600;font-size:32px;}
+  .mod .desc{font-weight:300;font-size:19px;color:#4a3f3a;margin:14px 0 18px;line-height:1.4;min-height:54px;}
+  .mod .metric{font-weight:600;font-size:38px;color:var(--flame);border-top:2px solid #e3d7cd;padding-top:16px;}
+  .mod .metric span{font-weight:300;font-size:.5em;color:#6a5f59;display:block;letter-spacing:0;}
+
+  /* outcomes */
+  .out{background:var(--flame);color:#fff;}
+  .out .ttl{font-weight:300;font-size:46px;letter-spacing:-.02em;max-width:80%;}
+  .out .ttl b{font-weight:600;}
+  .out .row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;}
+  .out .o .n{font-weight:600;font-size:62px;letter-spacing:-.03em;line-height:1;}
+  .out .o .l{font-weight:300;font-size:18px;margin-top:10px;line-height:1.35;opacity:.95;}
+
+  /* footer */
+  .ft{background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;}
+  .ft .big{font-weight:300;font-size:34px;}
+  .ft .lockup{font-size:26px;color:#fff;}
+  .disc{font-weight:300;font-size:14px;color:#8a7f78;padding:22px 80px 30px;}
+</style>
+</head>
+<body>
+  <svg style="display:none"><symbol id="kmark" viewBox="0 0 100 100">
+    <rect x="6" y="58" width="26" height="26" rx="9.5"/><rect x="66" y="6" width="30" height="30" rx="11"/>
+    <rect x="40" y="36" width="30" height="30" rx="11"/><rect x="66" y="64" width="30" height="30" rx="11"/>
+    <rect x="47" y="26" width="42" height="20" rx="10" transform="rotate(131 68 36)"/>
+    <rect x="48" y="55" width="40" height="20" rx="10" transform="rotate(47 68 65)"/>
+  </symbol></svg>
+
+  <div class="ig" id="ig">
+    <!-- header -->
+    <div class="pad hdr">
+      <div>
+        <div class="lockup top"><svg class="km" width="34" height="34" fill="currentColor"><use href="#kmark"/></svg>kontakt.io</div>
+        <div class="ey" style="margin-top:22px">KIO — Kontakt Intelligent Operations</div>
+        <h1>Run the hospital <b>like a system.</b></h1>
+        <p>KIO turns the data your hospital already generates into capacity it can use — locating everything, connecting every system, surfacing every bottleneck, and telling teams what to do next.</p>
+      </div>
+      <div class="img"><img src="assets/hero_cubes.png" alt="" /></div>
+    </div>
+
+    <!-- problem -->
+    <div class="pad prob">
+      <div>
+        <div class="ey" style="color:#f7c2cf">01 · The problem</div>
+        <h2>Your hospital already has the data. It's trapped in <b>six dashboards.</b></h2>
+        <p>RTLS, EHR, nurse call, bed management, EVS — five systems, each holding part of the truth. Nobody sees the whole.</p>
+      </div>
+      <div class="img"><img src="assets/unify_cubes.png" alt="" /></div>
+    </div>
+
+    <!-- modules -->
+    <div class="pad mods">
+      <div class="ey">02 · The platform</div>
+      <div class="ttl" style="margin-top:12px">Four modules. <b>One operating system for the building.</b></div>
+      <div class="grid">
+        <div class="mod"><div class="mh"><svg class="km" width="30" height="30" fill="currentColor"><use href="#kmark"/></svg><span class="name">Locate</span></div><div class="desc">Real-time location of every asset, bed and clinician — so no one searches.</div><div class="metric">38m → 0<span>average time-to-locate</span></div></div>
+        <div class="mod"><div class="mh"><svg class="km" width="30" height="30" fill="currentColor"><use href="#kmark"/></svg><span class="name">Connect</span></div><div class="desc">Unifies the systems you already run into one operational picture.</div><div class="metric">6 → 1<span>dashboards, one source of truth</span></div></div>
+        <div class="mod"><div class="mh"><svg class="km" width="30" height="30" fill="currentColor"><use href="#kmark"/></svg><span class="name">Solve</span></div><div class="desc">Turns "why is the ED backed up?" into a ranked, dollarized list.</div><div class="metric">+5–12 pts<span>bed / OR utilization lift</span></div></div>
+        <div class="mod"><div class="mh"><svg class="km" width="30" height="30" fill="currentColor"><use href="#kmark"/></svg><span class="name">Assist</span></div><div class="desc">Next-best-action triage — Ready / Stuck / Next — for every shift.</div><div class="metric">+18%<span>bed turnover, same staff</span></div></div>
+      </div>
+    </div>
+
+    <!-- outcomes -->
+    <div class="pad out">
+      <div class="ey" style="color:#fff">03 · The payoff</div>
+      <div class="ttl" style="margin-top:12px">Capacity you didn't know you had — <b>without building a thing.</b></div>
+      <div class="row">
+        <div class="o"><div class="n">30</div><div class="l">more beds found in the building you already operate</div></div>
+        <div class="o"><div class="n">−42%</div><div class="l">time-to-locate critical equipment</div></div>
+        <div class="o"><div class="n">6→1</div><div class="l">fragmented dashboards into one source of truth</div></div>
+        <div class="o"><div class="n">+18%</div><div class="l">bed turnover — same staff, same walls</div></div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class="pad ft">
+      <div class="big">Create more time for care.</div>
+      <div class="lockup"><svg class="km" width="30" height="30" fill="currentColor"><use href="#kmark"/></svg>kontakt.io</div>
+    </div>
+    <div class="disc">KIO — Kontakt Intelligent Operations. Figures are illustrative directional targets for hospital operations planning, not stated client results.</div>
+  </div>
+</body>
+</html>
