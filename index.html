@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KIO — Intelligent Hospital Operations by Kontakt</title>
+<meta name="description" content="KIO turns the data your hospital already generates into capacity it can use. One source of truth for operations — Locate, Connect, Solve, Assist." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0c10'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23e2231a'/%3E%3Ccircle cx='22' cy='13' r='3' fill='%23e2231a'/%3E%3Ccircle cx='15' cy='22' r='3.4' fill='%23e2231a'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --red:#e2231a; --red-hot:#ff3b30; --red-deep:#a3140e;
+    --ink:#0a0c10; --ink-soft:#14181f; --graphite:#2a2f3a;
+    --paper:#ffffff; --mist:#f4f5f7; --steel:#8a92a3;
+    --green:#21c268; --amber:#ffb020;
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  ::selection{background:var(--red);color:#fff;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px;}
+  .grotesk{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);}
+
+  /* logo */
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo svg{width:26px;height:26px;display:block;}
+  .logo .wm{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;}
+  .logo .wm small{font-weight:400;color:var(--steel);font-size:13px;}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:80;background:rgba(10,12,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--graphite);transition:border-color .3s;}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px;color:#fff;}
+  .nav-in .wm small{color:#7f8794;}
+  .nav-links{display:flex;gap:6px;align-items:center;}
+  .nav-links a{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#aeb6c2;padding:8px 12px;transition:color .2s;}
+  .nav-links a:hover{color:#fff;}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:11px 20px;border-radius:2px;display:inline-block;transition:transform .15s,background .2s,box-shadow .2s;cursor:pointer;}
+  .btn-red{background:var(--red);color:#fff;}
+  .btn-red:hover{background:var(--red-hot);transform:translateY(-2px);box-shadow:0 8px 22px -8px var(--red);}
+  .btn-ghost{border:1px solid #3a4150;color:#fff;}
+  .btn-ghost:hover{border-color:var(--red);color:var(--red-hot);}
+
+  /* hero (dark command surface) */
+  .dark{background:var(--ink);color:#fff;}
+  header.hero{padding:120px 0 72px;position:relative;overflow:hidden;}
+  .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(42,47,58,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(42,47,58,.5) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 80% 70% at 30% 40%,#000 30%,transparent 80%);opacity:.5;}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;}
+  .hero h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6.4vw,80px);line-height:.98;letter-spacing:-.03em;margin:20px 0 22px;}
+  .hero h1 .r{color:var(--red);}
+  .hero .lede{font-size:clamp(16px,1.7vw,20px);color:#c3cad4;max-width:600px;}
+  .hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .kpis{display:flex;gap:30px;margin-top:42px;flex-wrap:wrap;border-top:1px solid var(--graphite);padding-top:26px;}
+  .kpi .v{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(26px,3.4vw,40px);color:#fff;letter-spacing:-.02em;}
+  .kpi .v .u{color:var(--red);font-size:.6em;}
+  .kpi .l{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--steel);margin-top:5px;}
+  .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 0 0 var(--red);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,35,26,.6)}70%{box-shadow:0 0 0 9px rgba(226,35,26,0)}100%{box-shadow:0 0 0 0 rgba(226,35,26,0)}}
+
+  /* isometric cube cluster */
+  .iso{perspective:900px;display:flex;justify-content:center;align-items:center;min-height:300px;}
+  .iso-stage{transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-34deg);animation:float 9s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:rotateX(-22deg) rotateY(-34deg) translateY(0)}50%{transform:rotateX(-22deg) rotateY(-30deg) translateY(-12px)}}
+  .cube{position:relative;transform-style:preserve-3d;width:74px;height:74px;}
+  .cube .f{position:absolute;width:74px;height:74px;}
+  .cube .top{background:#f0f1f3;transform:rotateX(90deg) translateZ(37px);}
+  .cube .left{background:#c9ccd2;transform:rotateY(-90deg) translateZ(37px);}
+  .cube .right{background:#e7e9ec;transform:translateZ(37px);}
+  .cube.red .top{background:var(--red-hot);}.cube.red .left{background:var(--red-deep);}.cube.red .right{background:var(--red);}
+  .cube.c2{transform:translate3d(74px,0,0);}
+  .cube.c3{transform:translate3d(37px,-64px,0);}
+  .cube.c4{transform:translate3d(111px,-64px,0);}
+
+  /* section scaffold */
+  section{border-bottom:1px solid var(--graphite);}
+  section.light{background:var(--paper);color:var(--ink);border-bottom:1px solid #e6e8ec;}
+  section.mist{background:var(--mist);color:var(--ink);border-bottom:1px solid #e6e8ec;}
+  .sec-pad{padding:84px 0;}
+  .sec-head .eyebrow{margin-bottom:14px;display:block;}
+  .sec-head h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,52px);line-height:1.02;letter-spacing:-.025em;max-width:900px;}
+  .sec-head p.k{font-size:17px;color:var(--steel);max-width:620px;margin-top:18px;}
+  section.light .sec-head p.k, section.mist .sec-head p.k{color:#566;}
+
+  /* 6 -> 1 */
+  .collapse{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:50px;}
+  .dashfield{position:relative;height:320px;}
+  .dcard{position:absolute;width:150px;height:96px;background:var(--ink-soft);border:1px solid var(--graphite);border-radius:5px;padding:11px;transition:all 1s cubic-bezier(.16,1,.3,1);}
+  .dcard .dt{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--steel);text-transform:uppercase;letter-spacing:.06em;}
+  .dcard .bars{display:flex;gap:4px;align-items:flex-end;height:46px;margin-top:9px;}
+  .dcard .bars i{flex:1;background:#3a4150;border-radius:1px;}
+  .dcard:nth-child(1){top:8px;left:6%;transform:rotate(-8deg);}
+  .dcard:nth-child(2){top:0;left:38%;transform:rotate(5deg);}
+  .dcard:nth-child(3){top:30px;left:66%;transform:rotate(9deg);}
+  .dcard:nth-child(4){top:150px;left:2%;transform:rotate(6deg);}
+  .dcard:nth-child(5){top:185px;left:40%;transform:rotate(-6deg);}
+  .dcard:nth-child(6){top:165px;left:70%;transform:rotate(11deg);}
+  .collapse.in .dcard{top:112px;left:calc(50% - 75px);transform:rotate(0deg) scale(.42);opacity:.25;border-color:var(--red-deep);}
+  .unified{position:absolute;top:96px;left:calc(50% - 96px);width:192px;height:128px;background:linear-gradient(160deg,#1a1f28,#0e1116);border:1.5px solid var(--red);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;transform:scale(.7);transition:all .9s cubic-bezier(.16,1,.3,1) .5s;box-shadow:0 24px 60px -24px rgba(226,35,26,.6);}
+  .collapse.in .unified{opacity:1;transform:scale(1);}
+  .unified .ulabel{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;}
+  .collapse .ctext h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(24px,3vw,38px);line-height:1.05;letter-spacing:-.02em;}
+  .collapse .ctext h3 em{color:var(--red);font-style:normal;}
+  .collapse .ctext p{color:#c3cad4;margin-top:16px;font-size:16px;}
+
+  /* live ops dashboard */
+  .console{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px;}
+  .tile{background:var(--ink-soft);border:1px solid var(--graphite);border-radius:6px;padding:18px;}
+  .tile .tl{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--steel);}
+  .tile .tv{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:30px;margin-top:8px;letter-spacing:-.02em;}
+  .tile .tv .u{color:var(--red);font-size:.55em;}
+  .tile.span2{grid-column:span 2;}
+  .chart{display:flex;align-items:flex-end;gap:7px;height:96px;margin-top:14px;border-bottom:1px solid var(--graphite);padding-bottom:0;}
+  .chart .bar{flex:1;background:linear-gradient(var(--red-hot),var(--red-deep));border-radius:2px 2px 0 0;height:0;transition:height 1s cubic-bezier(.16,1,.3,1);}
+  .console.in .chart .bar{height:var(--h);}
+  .log{height:96px;overflow:hidden;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.7;}
+  .log div{color:#aeb6c2;white-space:nowrap;}
+  .log .ok{color:var(--green);}.log .warn{color:var(--amber);}.log .red{color:var(--red-hot);}
+  .gauge{width:104px;height:104px;border-radius:50%;margin:12px auto 0;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--red) var(--p,0%),#262b34 0);transition:--p 1s;}
+  .gauge .gi{width:78px;height:78px;border-radius:50%;background:var(--ink-soft);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;}
+  .disclaimer{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--steel);margin-top:22px;letter-spacing:.02em;}
+
+  /* modules */
+  .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;}
+  .mod{background:var(--paper);border:1px solid #e2e5ea;border-radius:8px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s;}
+  .mod:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 22px 50px -28px rgba(10,12,16,.4);}
+  .mod .me{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);}
+  .mod h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:25px;margin:12px 0 8px;letter-spacing:-.01em;}
+  .mod p{font-size:15px;color:#4a5563;}
+  .mod .metric{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:23px;color:var(--ink);margin-top:18px;border-top:1px solid #e6e8ec;padding-top:16px;}
+  .mod .metric .u{color:var(--red);font-size:.62em;}
+  .mod .metric small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:12px;color:var(--steel);margin-top:4px;letter-spacing:0;}
+
+  /* proof band */
+  .proof{background:var(--red);color:#fff;border-bottom:none;}
+  .proof .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+  .proof .pv{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(30px,4.6vw,56px);letter-spacing:-.03em;}
+  .proof .pl{font-size:13px;opacity:.92;margin-top:8px;line-height:1.4;}
+
+  /* cta + footer */
+  footer .big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,6vw,78px);line-height:.98;letter-spacing:-.03em;padding:14px 0 28px;}
+  footer .big .r{color:var(--red);}
+  .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;padding:30px 0;border-top:1px solid var(--graphite);font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--steel);}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+  .rv.in{opacity:1;transform:none;}
+
+  @media(max-width:880px){
+    .hero-in{grid-template-columns:1fr;} .iso{min-height:230px;margin-top:10px;}
+    .collapse{grid-template-columns:1fr;} .console{grid-template-columns:1fr 1fr;}
+    .tile.span2{grid-column:span 2;} .mods{grid-template-columns:1fr;}
+    .proof .pg{grid-template-columns:1fr 1fr;gap:24px;} .nav-links{display:none;}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.rv{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4.4" fill="#e2231a"/><circle cx="23" cy="13" r="3.2" fill="#e2231a"/><circle cx="15" cy="23" r="3.6" fill="#e2231a"/><line x1="11" y1="11" x2="23" y2="13" stroke="#e2231a" stroke-width="1.6"/><line x1="11" y1="11" x2="15" y2="23" stroke="#e2231a" stroke-width="1.6"/></svg><span class="wm">KIO <small>/ Kontakt</small></span></a>
+    <div class="nav-links">
+      <a href="#problem">Problem</a><a href="#ops">Live Ops</a><a href="#modules">Platform</a><a href="#proof">Impact</a>
+      <a href="#contact" class="btn btn-red">Request Demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero dark" id="top">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Kontakt · Intelligent Hospital Operations</span>
+      <h1>Run the hospital <span class="r">like a system.</span></h1>
+      <p class="lede">KIO turns the data your hospital already generates into capacity it can use — locating everything, connecting every system, surfacing every bottleneck, and telling teams exactly what to do next. One source of truth for operations.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-red">Request a Demo</a>
+        <a href="#ops" class="btn btn-ghost">See the Floor →</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="v" data-to="34" data-pre="−" data-suf="%"><span>0</span></div><div class="l"><span class="live"></span>Time-to-locate</div></div>
+        <div class="kpi"><div class="v" data-to="18" data-pre="+" data-suf="%"><span>0</span></div><div class="l"><span class="live"></span>Bed turnover</div></div>
+        <div class="kpi"><div class="v" data-to="1" data-pre="6→" ><span>0</span></div><div class="l"><span class="live"></span>Dashboards unified</div></div>
+      </div>
+    </div>
+    <div class="iso" aria-hidden="true">
+      <div class="iso-stage">
+        <div class="cube"><div class="f top"></div><div class="f left"></div><div class="f right"></div></div>
+        <div class="cube c2"><div class="f top"></div><div class="f left"></div><div class="f right"></div></div>
+        <div class="cube c3"><div class="f top"></div><div class="f left"></div><div class="f right"></div></div>
+        <div class="cube c4 red"><div class="f top"></div><div class="f left"></div><div class="f right"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="dark" id="problem">
+  <div class="wrap sec-pad">
+    <div class="sec-head">
+      <span class="eyebrow">// 01 — The Problem</span>
+      <h2 class="rv">Your hospital already has the data.<br/>It's trapped in <span style="color:var(--red)">six dashboards.</span></h2>
+      <p class="k rv">Five systems each hold part of the truth — RTLS, EHR, nurse call, bed management, EVS. Nobody sees the whole. KIO assembles them into one operational picture, in real time.</p>
+    </div>
+    <div class="collapse" id="collapse">
+      <div class="dashfield">
+        <div class="dcard"><div class="dt">RTLS</div><div class="bars"><i style="height:60%"></i><i style="height:30%"></i><i style="height:80%"></i><i style="height:45%"></i></div></div>
+        <div class="dcard"><div class="dt">EHR / ADT</div><div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:25%"></i></div></div>
+        <div class="dcard"><div class="dt">Nurse Call</div><div class="bars"><i style="height:75%"></i><i style="height:50%"></i><i style="height:35%"></i><i style="height:65%"></i></div></div>
+        <div class="dcard"><div class="dt">Bed Mgmt</div><div class="bars"><i style="height:50%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:60%"></i></div></div>
+        <div class="dcard"><div class="dt">EVS / Cleaning</div><div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:45%"></i></div></div>
+        <div class="dcard"><div class="dt">OR Scheduling</div><div class="bars"><i style="height:65%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:50%"></i></div></div>
+        <div class="unified"><svg width="34" height="34" viewBox="0 0 32 32"><circle cx="11" cy="11" r="4.4" fill="#fff"/><circle cx="23" cy="13" r="3.2" fill="#fff"/><circle cx="15" cy="23" r="3.6" fill="#fff"/><line x1="11" y1="11" x2="23" y2="13" stroke="#fff" stroke-width="1.6"/><line x1="11" y1="11" x2="15" y2="23" stroke="#fff" stroke-width="1.6"/></svg><div class="ulabel">One source of truth</div></div>
+      </div>
+      <div class="ctext">
+        <h3 class="rv">Six tools. One <em>very long Tuesday.</em></h3>
+        <p class="rv">You've already paid for this data. KIO is the intelligence layer that makes it finally pay you back — without adding a seventh silo for IT to secure and babysit. Built to integrate, not to bolt on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="ops">
+  <div class="wrap sec-pad">
+    <div class="sec-head">
+      <span class="eyebrow">// 02 — Live Operations</span>
+      <h2 class="rv">The whole floor, on one surface.</h2>
+      <p class="k rv">A single operational command center — assets, beds, bottlenecks, and next-best actions, updating in real time.</p>
+    </div>
+    <div class="console" id="console">
+      <div class="tile"><div class="tl">Assets tracked</div><div class="tv" data-to="1240" data-suf="+"><span>0</span></div></div>
+      <div class="tile"><div class="tl">Beds ready now</div><div class="tv" data-to="42" data-pre="" ><span>0</span></div></div>
+      <div class="tile"><div class="tl">Avg. response</div><div class="tv" data-to="4" data-suf="m"><span>0</span><span class="u">12s</span></div></div>
+      <div class="tile"><div class="tl">Bed utilization</div>
+        <div class="gauge" id="gauge"><div class="gi" data-to="87" data-suf="%"><span>0</span></div></div>
+      </div>
+      <div class="tile span2"><div class="tl">Throughput — last 12 hours</div>
+        <div class="chart">
+          <div class="bar" style="--h:40%"></div><div class="bar" style="--h:62%"></div><div class="bar" style="--h:48%"></div><div class="bar" style="--h:75%"></div><div class="bar" style="--h:58%"></div><div class="bar" style="--h:88%"></div><div class="bar" style="--h:70%"></div><div class="bar" style="--h:95%"></div><div class="bar" style="--h:66%"></div><div class="bar" style="--h:80%"></div><div class="bar" style="--h:52%"></div><div class="bar" style="--h:90%"></div>
+        </div>
+      </div>
+      <div class="tile span2"><div class="tl">Event stream</div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+    <p class="disclaimer">Illustrative operational view — representative metrics for concept demonstration, not actual client results.</p>
+  </div>
+</section>
+
+<section class="mist" id="modules">
+  <div class="wrap sec-pad">
+    <div class="sec-head">
+      <span class="eyebrow">// 03 — The Platform</span>
+      <h2 class="rv">Four modules. One operating system for the building.</h2>
+      <p class="k rv">Locate everything. Connect every system. Solve every bottleneck. Act on every one. Each carries a number a CIO can take to the board.</p>
+    </div>
+    <div class="mods">
+      <div class="mod rv"><div class="me">// Locate</div><h3>Reclaim staff time &amp; asset capital</h3><p>Real-time location of equipment, staff, and patients. Stop paying clinicians to be search parties — and stop buying gear you already own.</p><div class="metric"><span data-to="20" data-suf="–">0</span>60 <span class="u">min/shift</span><small>Returned to care, per clinician (illustrative target)</small></div></div>
+      <div class="mod rv"><div class="me">// Connect</div><h3>One source of truth, zero new silos</h3><p>Unifies the systems you already run — EHR, RTLS, nurse call, bed &amp; EVS — into one view. The integration layer IT actually wants.</p><div class="metric"><span data-to="6">0</span>→1 <span class="u">dashboards</span><small>5–8 source systems, one operational picture</small></div></div>
+      <div class="mod rv"><div class="me">// Solve</div><h3>Quantified bottleneck recovery</h3><p>Turns "why is the ED backed up?" into a ranked, dollarized list — the clean-to-ready gap, the discharge lag. Board-defensible numbers, not anecdotes.</p><div class="metric"><span data-to="5" data-pre="+">0</span>–12 <span class="u">pts</span><small>Bed / OR utilization lift (illustrative target)</small></div></div>
+      <div class="mod rv"><div class="me">// Assist</div><h3>The right next move, every shift</h3><p>Next-best-action triage — READY / STUCK / NEXT — standardizes good decisions across every charge nurse. Your best Tuesday becomes your average one.</p><div class="metric"><span data-to="25" data-suf="–">0</span>40<span class="u">%</span><small>Fewer stalled items per shift (illustrative target)</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <div class="wrap sec-pad">
+    <div class="sec-head" style="margin-bottom:40px"><span class="eyebrow" style="color:#fff">// 04 — The Payoff</span>
+      <h2 class="rv" style="color:#fff">Capacity you didn't know you had — without building a thing.</h2></div>
+    <div class="pg">
+      <div class="rv"><div class="pv"><span data-to="30">0</span></div><div class="pl">More beds found in the building you already operate</div></div>
+      <div class="rv"><div class="pv"><span data-to="42" data-pre="−">0</span><span style="font-size:.6em">%</span></div><div class="pl">Time-to-locate critical equipment</div></div>
+      <div class="rv"><div class="pv"><span data-to="6">0</span>→1</div><div class="pl">Fragmented dashboards collapsed into one</div></div>
+      <div class="rv"><div class="pv"><span data-to="18" data-pre="+">0</span><span style="font-size:.6em">%</span></div><div class="pl">Bed turnover, same staff, same walls</div></div>
+    </div>
+    <p class="disclaimer" style="color:rgba(255,255,255,.75)">Illustrative directional targets for hospital operations planning — not stated client results.</p>
+  </div>
+</section>
+
+<footer class="dark" id="contact">
+  <div class="wrap sec-pad">
+    <span class="eyebrow">// Bring your operations online</span>
+    <div class="big rv">Stop guessing.<br/><span class="r">Start operating.</span></div>
+    <a href="#" class="btn btn-red">Request a Demo</a>
+    <a href="#" class="btn btn-ghost" style="margin-left:10px">Talk to Operations</a>
+    <div class="foot-row">
+      <span class="logo"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4.4" fill="#e2231a"/><circle cx="23" cy="13" r="3.2" fill="#e2231a"/><circle cx="15" cy="23" r="3.6" fill="#e2231a"/></svg><span class="wm" style="color:#fff">KIO <small>/ Kontakt</small></span></span>
+      <span>Intelligent Hospital Operations</span>
+      <span>© 2026 Kontakt · Concept Direction</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Count-up KPIs / metrics
+  function countUp(el){
+    var span=el.querySelector('span'); if(!span) return;
+    var to=parseFloat(el.dataset.to), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+    var dur=1100, t0=null;
+    function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); var e=1-Math.pow(1-p,3);
+      span.textContent = pre + Math.round(to*e) + suf; if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-to]').forEach(countUp);
+    if(e.target.dataset && e.target.dataset.to){}
+    io.unobserve(e.target);
+  }});},{threshold:.18});
+  document.querySelectorAll('.rv,.console,#collapse,.kpis,.proof .pg').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('.hero .kpi .v').forEach(function(el){io.observe(el);});
+  // gauge fill
+  var g=document.getElementById('gauge');
+  var gio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    var gi=g.querySelector('.gi'); countUp(gi);
+    g.style.setProperty('--p','87%'); g.style.background='conic-gradient(var(--red) 87%, #262b34 0)';
+    gio.unobserve(g);
+  }});},{threshold:.4});
+  if(g) gio.observe(g);
+  // event log
+  var logEl=document.getElementById('log');
+  var events=[
+    ['ok','Bed 4B → READY · housekeeping cleared'],
+    ['','Infusion pump #221 located · Wing C, 5th'],
+    ['warn','ED → 3 patients boarding > 4h'],
+    ['ok','OR 7 turnover complete · 22 min'],
+    ['red','Bottleneck: discharge lag on 6 South'],
+    ['','Wheelchair #88 located · 3 West'],
+    ['ok','Bed 12A → READY · 18 min clean-to-ready'],
+    ['','KIO Connect synced 6 systems · 1 view'],
+    ['warn','Telemetry unit at 94% capacity'],
+    ['ok','Next action sent · charge nurse, 6N']
+  ];
+  var li=0;
+  function pushLog(){ if(!logEl) return;
+    var ev=events[li%events.length]; li++;
+    var d=document.createElement('div'); d.className=ev[0];
+    d.textContent='› '+ev[1]; logEl.appendChild(d);
+    while(logEl.children.length>5) logEl.removeChild(logEl.firstChild);
+  }
+  for(var i=0;i<5;i++) pushLog();
+  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(pushLog,2200);
+  // nav border on scroll
+  addEventListener('scroll',function(){document.querySelector('nav').style.borderColor=scrollY>40?'#e2231a':'#2a2f3a';},{passive:true});
+</script>
+</body>
+</html>
